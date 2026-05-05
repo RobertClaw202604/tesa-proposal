@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>tesa × ARworks — Digital Exhibition Proposal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset & Base ───────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --red:     #E2001A;
+      --red-dark:#b8001a;
+      --white:   #ffffff;
+      --charcoal:#1a1a1a;
+      --gray:    #f5f5f5;
+      --gray-mid:#e8e8e8;
+      --text:    #2c2c2c;
+      --nav-h:   68px;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      height: var(--nav-h);
+      background: rgba(26,26,26,0.97);
+      backdrop-filter: blur(12px);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%;
+      border-bottom: 2px solid var(--red);
+    }
+    .nav-logo {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700; font-size: 1.1rem;
+      color: var(--white); letter-spacing: 0.04em;
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--red); }
+    .nav-links {
+      display: flex; gap: 2rem; list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.75);
+      text-decoration: none; font-size: 0.82rem;
+      font-weight: 500; letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--red); }
+    .nav-toggle { display: none; background: none; border: none; cursor: pointer; }
+    .nav-toggle span {
+      display: block; width: 24px; height: 2px;
+      background: var(--white); margin: 5px 0; transition: all 0.3s;
+    }
+
+    /* ── HERO ───────────────────────────────────────── */
+    #hero {
+      position: relative;
+      height: 100vh; min-height: 600px;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: url('images/tesa-slide03-exhibition-stand.jpg') center center / cover no-repeat;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(10,10,10,0.82) 0%, rgba(26,0,3,0.68) 100%);
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      text-align: center; padding: 0 1.5rem;
+      max-width: 900px;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: var(--red);
+      color: var(--white);
+      font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      padding: 0.35rem 1rem; border-radius: 2px;
+      margin-bottom: 1.6rem;
+    }
+    .hero-content h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 7vw, 6rem);
+      font-weight: 800; color: var(--white);
+      line-height: 1.1; margin-bottom: 1.4rem;
+    }
+    .hero-content h1 em {
+      font-style: italic; color: var(--red);
+    }
+    .hero-content p {
+      font-size: clamp(1rem, 2.2vw, 1.25rem);
+      color: rgba(255,255,255,0.82);
+      max-width: 620px; margin: 0 auto 2.4rem;
+      line-height: 1.7;
+    }
+    .hero-scroll {
+      position: absolute; bottom: 2.5rem; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center;
+      color: rgba(255,255,255,0.55); font-size: 0.72rem;
+      letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none;
+      gap: 0.5rem; transition: color 0.2s;
+    }
+    .hero-scroll:hover { color: var(--red); }
+    .hero-scroll svg { animation: bounce 1.8s ease-in-out infinite; }
+    @keyframes bounce {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(8px); }
+    }
+
+    /* ── CHALLENGE SECTION ──────────────────────────── */
+    #challenge {
+      background: var(--charcoal);
+      padding: 6rem 5%;
+      text-align: center;
+    }
+    #challenge .section-label {
+      color: var(--red); font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    #challenge h2 {
+      font-family: 'Playfair Display', serif;
+      color: var(--white); font-size: clamp(1.8rem, 4vw, 3rem);
+      max-width: 700px; margin: 0 auto 1.5rem; line-height: 1.25;
+    }
+    #challenge p {
+      color: rgba(255,255,255,0.68);
+      max-width: 650px; margin: 0 auto 3rem;
+      font-size: 1.05rem; line-height: 1.8;
+    }
+    .industry-tags {
+      display: flex; flex-wrap: wrap; gap: 0.8rem;
+      justify-content: center; max-width: 700px; margin: 0 auto;
+    }
+    .industry-tag {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: rgba(255,255,255,0.75);
+      padding: 0.5rem 1.2rem; border-radius: 2px;
+      font-size: 0.85rem; font-weight: 500;
+      transition: all 0.2s;
+    }
+    .industry-tag:hover {
+      background: var(--red); border-color: var(--red); color: var(--white);
+    }
+
+    /* ── IDEA SECTIONS ──────────────────────────────── */
+    .idea-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 560px;
+    }
+    .idea-section.reverse { direction: rtl; }
+    .idea-section.reverse > * { direction: ltr; }
+    .idea-image {
+      overflow: hidden; position: relative;
+    }
+    .idea-image img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s ease;
+    }
+    .idea-section:hover .idea-image img { transform: scale(1.04); }
+    .idea-body {
+      padding: 5rem 6%;
+      display: flex; flex-direction: column; justify-content: center;
+      background: var(--white);
+    }
+    .idea-section:nth-child(even) .idea-body { background: var(--gray); }
+    .idea-num {
+      font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--red); margin-bottom: 0.6rem;
+    }
+    .idea-body h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 2.8vw, 2.4rem);
+      color: var(--charcoal); line-height: 1.2;
+      margin-bottom: 1.2rem;
+    }
+    .idea-body p {
+      color: #555; font-size: 1rem; line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+    .feature-cards {
+      display: flex; flex-direction: column; gap: 0.7rem;
+    }
+    .feature-card {
+      border-left: 3px solid var(--red);
+      background: var(--white);
+      padding: 0.75rem 1rem;
+      font-size: 0.9rem; color: var(--charcoal);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      border-radius: 0 4px 4px 0;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .idea-section:nth-child(even) .feature-card { background: var(--white); }
+    .feature-card:hover {
+      box-shadow: 0 4px 14px rgba(226,0,26,0.15);
+      transform: translateX(4px);
+    }
+    .feature-card strong { display: block; margin-bottom: 0.2rem; color: var(--charcoal); }
+
+    /* ── VISITOR JOURNEY ────────────────────────────── */
+    #journey {
+      background: var(--charcoal);
+      padding: 6rem 5%;
+      text-align: center;
+    }
+    #journey .section-label {
+      color: var(--red); font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    #journey h2 {
+      font-family: 'Playfair Display', serif;
+      color: var(--white); font-size: clamp(1.8rem, 4vw, 2.8rem);
+      margin-bottom: 1rem;
+    }
+    #journey > p {
+      color: rgba(255,255,255,0.6); max-width: 600px;
+      margin: 0 auto 4rem; font-size: 1rem; line-height: 1.7;
+    }
+    .journey-steps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0; position: relative;
+      max-width: 1100px; margin: 0 auto;
+    }
+    .journey-steps::before {
+      content: '';
+      position: absolute; top: 40px; left: 10%; right: 10%;
+      height: 2px; background: rgba(255,255,255,0.12);
+      z-index: 0;
+    }
+    .journey-step {
+      display: flex; flex-direction: column; align-items: center;
+      gap: 1.2rem; position: relative; z-index: 1;
+      padding: 0 0.5rem;
+    }
+    .step-icon {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+      border: 2px solid rgba(255,255,255,0.15);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem;
+      transition: all 0.3s;
+    }
+    .journey-step:hover .step-icon {
+      background: var(--red); border-color: var(--red);
+      transform: translateY(-6px);
+    }
+    .step-num {
+      position: absolute; top: -10px; right: calc(50% - 50px);
+      background: var(--red); color: var(--white);
+      font-size: 0.65rem; font-weight: 700;
+      width: 20px; height: 20px;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    }
+    .step-title {
+      font-weight: 700; font-size: 0.95rem;
+      color: var(--white); letter-spacing: 0.04em;
+    }
+    .step-desc {
+      font-size: 0.8rem; color: rgba(255,255,255,0.55);
+      line-height: 1.6; text-align: center;
+    }
+    .step-tools {
+      font-size: 0.72rem; color: var(--red);
+      font-weight: 600;
+    }
+
+    /* ── ROADMAP ────────────────────────────────────── */
+    #roadmap {
+      background: var(--gray);
+      padding: 6rem 5%;
+      text-align: center;
+    }
+    #roadmap .section-label {
+      color: var(--red); font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    #roadmap h2 {
+      font-family: 'Playfair Display', serif;
+      color: var(--charcoal); font-size: clamp(1.8rem, 4vw, 2.8rem);
+      margin-bottom: 0.8rem;
+    }
+    #roadmap > p {
+      color: #666; max-width: 560px;
+      margin: 0 auto 3.5rem; font-size: 1rem; line-height: 1.7;
+    }
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem; max-width: 1100px; margin: 0 auto;
+    }
+    .phase-card {
+      background: var(--white);
+      border-radius: 4px;
+      padding: 2rem 1.75rem;
+      text-align: left;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      transition: transform 0.25s, box-shadow 0.25s;
+      position: relative; overflow: hidden;
+    }
+    .phase-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 3px; background: var(--red);
+    }
+    .phase-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 32px rgba(226,0,26,0.12);
+    }
+    .phase-num {
+      font-size: 3rem; font-weight: 800;
+      color: var(--gray-mid); line-height: 1;
+      margin-bottom: 0.8rem; font-family: 'Playfair Display', serif;
+    }
+    .phase-card h3 {
+      font-size: 1rem; font-weight: 700;
+      color: var(--charcoal); margin-bottom: 0.6rem;
+    }
+    .phase-card p {
+      font-size: 0.88rem; color: #666; line-height: 1.7;
+    }
+
+    /* ── SUMMARY CTA ────────────────────────────────── */
+    #summary {
+      background: var(--charcoal);
+      padding: 7rem 5%;
+      text-align: center;
+    }
+    .summary-inner {
+      max-width: 780px; margin: 0 auto;
+    }
+    .summary-inner .section-label {
+      color: var(--red); font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .summary-inner h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      color: var(--white); line-height: 1.2; margin-bottom: 1.5rem;
+    }
+    .summary-inner p {
+      color: rgba(255,255,255,0.68); font-size: 1.05rem;
+      line-height: 1.8; margin-bottom: 2.5rem;
+    }
+    .cta-btn {
+      display: inline-block;
+      background: var(--red); color: var(--white);
+      font-size: 0.85rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      text-decoration: none;
+      padding: 1rem 2.4rem; border-radius: 2px;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .cta-btn:hover { background: var(--red-dark); transform: translateY(-2px); }
+
+    /* ── FOOTER ─────────────────────────────────────── */
+    footer {
+      background: #0d0d0d;
+      padding: 2.5rem 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-logo {
+      font-weight: 700; font-size: 1rem;
+      color: var(--white);
+    }
+    .footer-logo span { color: var(--red); }
+    footer p {
+      color: rgba(255,255,255,0.4); font-size: 0.82rem;
+    }
+    footer a {
+      color: var(--red); text-decoration: none;
+      font-weight: 600;
+    }
+    footer a:hover { color: #ff3344; }
+    .footer-line {
+      width: 100%; height: 2px;
+      background: var(--red); margin-bottom: 1.8rem;
+      opacity: 0.6;
+    }
+
+    /* ── FADE-IN ANIMATION ──────────────────────────── */
+    .fade-in {
+      opacity: 0; transform: translateY(32px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+    .fade-in.visible {
+      opacity: 1; transform: translateY(0);
+    }
+    .fade-in-delay-1 { transition-delay: 0.1s; }
+    .fade-in-delay-2 { transition-delay: 0.2s; }
+    .fade-in-delay-3 { transition-delay: 0.3s; }
+    .fade-in-delay-4 { transition-delay: 0.4s; }
+    .fade-in-delay-5 { transition-delay: 0.5s; }
+
+    /* ── RESPONSIVE ─────────────────────────────────── */
+    @media (max-width: 900px) {
+      .idea-section, .idea-section.reverse {
+        grid-template-columns: 1fr; direction: ltr;
+      }
+      .idea-image { min-height: 300px; }
+      .idea-section.reverse .idea-image { order: -1; }
+      .journey-steps {
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+      }
+      .journey-steps::before { display: none; }
+      .roadmap-grid { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+      .nav-toggle { display: block; }
+      .nav-links.open {
+        display: flex; flex-direction: column;
+        position: fixed; top: var(--nav-h); left: 0; right: 0;
+        background: rgba(26,26,26,0.98);
+        padding: 1.5rem 5%; gap: 1.2rem;
+        border-bottom: 2px solid var(--red);
+      }
+    }
+    @media (max-width: 580px) {
+      .journey-steps { grid-template-columns: 1fr; }
+      .roadmap-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#hero">ARworks <span>×</span> tesa</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#touchscreen">Touchscreen</a></li>
+      <li><a href="#ar-reveal">AR Reveal</a></li>
+      <li><a href="#ar-magic">AR Magic Glass</a></li>
+      <li><a href="#hologram-box">Hologram Box</a></li>
+      <li><a href="#led-fan">LED Fan</a></li>
+      <li><a href="#university">University</a></li>
+      <li><a href="#journey">Journey</a></li>
+      <li><a href="#roadmap">Roadmap</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="hero-tag">Digital Exhibition Proposal</span>
+      <h1>Reveal the <em>Invisible</em> Bond</h1>
+      <p>A proposal for making hidden industrial adhesive technologies visible, understandable, and memorable — through Touchscreen, AR, Holographic and XR experiences.</p>
+    </div>
+    <a class="hero-scroll" href="#challenge">
+      <span>Scroll</span>
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <path d="M10 4v12M4 10l6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+  </section>
+
+  <!-- CHALLENGE -->
+  <section id="challenge">
+    <p class="section-label fade-in">The Challenge</p>
+    <h2 class="fade-in fade-in-delay-1">tesa adhesives are essential — but invisible.</h2>
+    <p class="fade-in fade-in-delay-2">They are used deep inside complex products across industries. Visitors at B2B trade shows cannot see where the adhesive is applied, because it is hidden between layers, panels, and structural components.</p>
+    <div class="industry-tags fade-in fade-in-delay-3">
+      <span class="industry-tag">🚗 Automotive</span>
+      <span class="industry-tag">📱 Smartphones</span>
+      <span class="industry-tag">🖥 Consumer Electronics</span>
+      <span class="industry-tag">🏠 Home Appliances</span>
+      <span class="industry-tag">🚀 Aerospace</span>
+      <span class="industry-tag">⚙️ Industrial Manufacturing</span>
+    </div>
+  </section>
+
+  <!-- IDEA 1: TOUCHSCREEN -->
+  <section class="idea-section" id="touchscreen">
+    <div class="idea-image fade-in">
+      <img src="images/tesa-slide06-touchscreen.jpg" alt="Touchscreen 3D Product Showroom" loading="lazy" />
+    </div>
+    <div class="idea-body fade-in fade-in-delay-2">
+      <p class="idea-num">Idea 01 — Touchscreen</p>
+      <h2>3D Product Showroom</h2>
+      <p>The central digital presentation tool. Visitors browse a virtual showroom of real end-products from all key industries — and explore where tesa adhesive technologies are applied inside each one.</p>
+      <div class="feature-cards">
+        <div class="feature-card">
+          <strong>Rotate, Zoom &amp; Explore</strong>
+          Spin the 3D model freely, zoom into bonding zones, switch to transparent or exploded view.
+        </div>
+        <div class="feature-card">
+          <strong>Red-Highlighted Bond Zones</strong>
+          Every tesa application area is highlighted in red with clickable info pop-ups.
+        </div>
+        <div class="feature-card">
+          <strong>AI Product Assistant</strong>
+          Type or speak a question. Get answers from tesa's product knowledge base — in real time.
+        </div>
+        <div class="feature-card">
+          <strong>Two Operation Modes</strong>
+          Assisted mode for guided sales conversations. Standalone mode for self-service exploration.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IDEA 2: AR REVEAL -->
+  <section class="idea-section reverse" id="ar-reveal">
+    <div class="idea-image fade-in">
+      <img src="images/tesa-slide09-ar-reveal.jpg" alt="AR Product Reveal Experience" loading="lazy" />
+    </div>
+    <div class="idea-body fade-in fade-in-delay-2">
+      <p class="idea-num">Idea 02 — Augmented Reality</p>
+      <h2>AR Product Reveal Experience</h2>
+      <p>Real physical models of end-products sit on the stand. When a visitor holds one in front of an installed iPad, a digital layer appears — revealing what's hidden inside the object.</p>
+      <div class="feature-cards">
+        <div class="feature-card">
+          <strong>Tangible + Digital</strong>
+          The visitor holds a real scaled-down model — but sees the hidden adhesive layers digitally revealed.
+        </div>
+        <div class="feature-card">
+          <strong>Transparent Mode</strong>
+          The physical object appears see-through, exposing adhesive zones inside.
+        </div>
+        <div class="feature-card">
+          <strong>Exploded View</strong>
+          Components separate above the real model, showing exact bonding points.
+        </div>
+        <div class="feature-card">
+          <strong>Memorable Moments</strong>
+          Creates a strong "wow effect" that stops passers-by and starts conversations.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IDEA 3a: AR MAGIC GLASS — Smartphone -->
+  <section class="idea-section" id="ar-magic">
+    <div class="idea-image fade-in">
+      <img src="images/tesa-slide11-ar-magic-glass.jpg" alt="AR Magic Glass Installation" loading="lazy" />
+    </div>
+    <div class="idea-body fade-in fade-in-delay-2">
+      <p class="idea-num">Idea 03 — AR Magic Glass</p>
+      <h2>Fixed Installation: Three AR Scenes</h2>
+      <p>A tablet embedded in the stand wall acts as a "magic window" into an AR world. Three distinct scenes play out on a physical table in front of it — each telling a different story about tesa's adhesive power.</p>
+      <div class="feature-cards">
+        <div class="feature-card">
+          <strong>Scene 1 — Smartphone Layers</strong>
+          An enlarged phone floats and explodes into layers, revealing display bonding, battery fixing, camera mounts and sealing films.
+        </div>
+        <div class="feature-card">
+          <strong>Scene 2 — Extreme Strength</strong>
+          Two bulldozers attempt to rip apart metal blocks bonded with tesa. Temperature rises, vibration intensifies — the bond holds.
+        </div>
+        <div class="feature-card">
+          <strong>Scene 3 — Moon Astronaut</strong>
+          An astronaut on the lunar surface demonstrates tesa's relevance in the most extreme environments imaginable.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AR MAGIC GLASS — Scene images row -->
+  <section style="display:grid; grid-template-columns:repeat(3,1fr); gap:0; background:var(--charcoal);">
+    <div style="overflow:hidden; max-height:380px;">
+      <img src="images/tesa-slide12-smartphone-layers.jpg" alt="Smartphone Layers AR Scene" loading="lazy"
+           style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s;"
+           onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
+    </div>
+    <div style="overflow:hidden; max-height:380px;">
+      <img src="images/tesa-slide13-bulldozers.jpg" alt="Extreme Strength AR Scene" loading="lazy"
+           style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s;"
+           onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
+    </div>
+    <div style="overflow:hidden; max-height:380px;">
+      <img src="images/tesa-slide14-moon-astronaut.jpg" alt="Moon Astronaut AR Scene" loading="lazy"
+           style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s;"
+           onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
+    </div>
+  </section>
+
+  <!-- IDEA 4: HOLOGRAM BOX -->
+  <section class="idea-section reverse" id="hologram-box">
+    <div class="idea-image fade-in">
+      <img src="images/tesa-slide15-holographic-box.jpg" alt="Holographic Display Box" loading="lazy" />
+    </div>
+    <div class="idea-body fade-in fade-in-delay-2">
+      <p class="idea-num">Idea 04 — Holographic Display</p>
+      <h2>Holographic Display Box</h2>
+      <p>A self-contained holographic box placed on the stand creates floating 3D visuals that attract attention from a distance — no headset, no screen touch required.</p>
+      <div class="feature-cards">
+        <div class="feature-card">
+          <strong>No Device Needed</strong>
+          Visitors simply look. Animated 3D content appears inside the box — rotating, exploding, revealing.
+        </div>
+        <div class="feature-card">
+          <strong>Versatile Content</strong>
+          Rotating exploded smartphones, transparent car components, adhesive layer animations, product use-case scenes.
+        </div>
+        <div class="feature-card">
+          <strong>Conversation Starter</strong>
+          Ideal for attracting passers-by and opening sales conversations without requiring active interaction.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IDEA 5: LED FAN -->
+  <section class="idea-section" id="led-fan">
+    <div class="idea-image fade-in">
+      <img src="images/tesa-slide16-led-hologram-fan.jpg" alt="LED Hologram Fan" loading="lazy" />
+    </div>
+    <div class="idea-body fade-in fade-in-delay-2">
+      <p class="idea-num">Idea 05 — LED Hologram Fan</p>
+      <h2>Floating Holographic Content in the Air</h2>
+      <p>The LED hologram fan creates the illusion of 3D content suspended in mid-air above or at the stand entrance — an unmissable visual beacon on a crowded trade show floor.</p>
+      <div class="feature-cards">
+        <div class="feature-card">
+          <strong>Eye-Catching from Afar</strong>
+          Positioned at the stand entrance to draw visitors from across the exhibition hall.
+        </div>
+        <div class="feature-card">
+          <strong>Looping 3D Animations</strong>
+          Rotating transparent car, smartphone layer explosion, adhesive zones appearing in tesa red.
+        </div>
+        <div class="feature-card">
+          <strong>Brand Messaging</strong>
+          Floating tesa technology messages reinforce positioning as an innovation leader.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IDEA 6: UNIVERSITY -->
+  <section class="idea-section reverse" id="university">
+    <div class="idea-image fade-in">
+      <img src="images/tesa-slide17-adhesive-university.jpg" alt="tesa Adhesive University" loading="lazy" />
+    </div>
+    <div class="idea-body fade-in fade-in-delay-2">
+      <p class="idea-num">Idea 06 — XR Learning</p>
+      <h2>tesa Adhesive University</h2>
+      <p>An educational XR experience for deeper engagement. A 3D avatar explains adhesive technology in an accessible, structured, and premium way — available on touchscreen, VR headset, or large-format display.</p>
+      <div class="feature-cards">
+        <div class="feature-card">
+          <strong>3D Avatar Instructor</strong>
+          A virtual expert guides visitors through the technology in plain language — not technical jargon.
+        </div>
+        <div class="feature-card">
+          <strong>Multi-Platform</strong>
+          Runs on portrait touchscreen, VR headset, XR learning station, or large display with controls.
+        </div>
+        <div class="feature-card">
+          <strong>Deep Knowledge Topics</strong>
+          Bonding vs welding/screws, material compatibility, automotive &amp; electronics applications, sustainability, extreme environments.
+        </div>
+        <div class="feature-card">
+          <strong>Supports Lead Qualification</strong>
+          Educated visitors make better prospects. Knowledge drives better sales conversations.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISITOR JOURNEY -->
+  <section id="journey">
+    <p class="section-label fade-in">Experience Design</p>
+    <h2 class="fade-in fade-in-delay-1">The Visitor Journey</h2>
+    <p class="fade-in fade-in-delay-2">Every module plays a role in a layered, intentional experience — from first glance to qualified lead.</p>
+    <div class="journey-steps">
+      <div class="journey-step fade-in fade-in-delay-1">
+        <div class="step-icon">
+          <span>👁</span>
+          <span class="step-num">1</span>
+        </div>
+        <span class="step-title">Attract</span>
+        <p class="step-desc">Stop visitors in their tracks before they've said a word.</p>
+        <span class="step-tools">LED Fan · Hologram Box</span>
+      </div>
+      <div class="journey-step fade-in fade-in-delay-2">
+        <div class="step-icon">
+          <span>🤝</span>
+          <span class="step-num">2</span>
+        </div>
+        <span class="step-title">Engage</span>
+        <p class="step-desc">Invite hands-on interaction with technology that responds.</p>
+        <span class="step-tools">AR Reveal · Touchscreen</span>
+      </div>
+      <div class="journey-step fade-in fade-in-delay-3">
+        <div class="step-icon">
+          <span>🔍</span>
+          <span class="step-num">3</span>
+        </div>
+        <span class="step-title">Explain</span>
+        <p class="step-desc">Make the invisible visible. Show exactly where tesa works.</p>
+        <span class="step-tools">AR Magic Glass · 3D Showroom</span>
+      </div>
+      <div class="journey-step fade-in fade-in-delay-4">
+        <div class="step-icon">
+          <span>🎓</span>
+          <span class="step-num">4</span>
+        </div>
+        <span class="step-title">Educate</span>
+        <p class="step-desc">Build understanding through guided learning experiences.</p>
+        <span class="step-tools">Adhesive University · AI Assistant</span>
+      </div>
+      <div class="journey-step fade-in fade-in-delay-5">
+        <div class="step-icon">
+          <span>💼</span>
+          <span class="step-num">5</span>
+        </div>
+        <span class="step-title">Convert</span>
+        <p class="step-desc">Empower the sales team with data, insights and warm leads.</p>
+        <span class="step-tools">Analytics · Lead Capture · CRM</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROADMAP -->
+  <section id="roadmap">
+    <p class="section-label fade-in">Implementation</p>
+    <h2 class="fade-in fade-in-delay-1">6-Phase Roadmap</h2>
+    <p class="fade-in fade-in-delay-2">A structured, realistic path from concept to live exhibition deployment.</p>
+    <div class="roadmap-grid">
+      <div class="phase-card fade-in fade-in-delay-1">
+        <div class="phase-num">01</div>
+        <h3>Concept &amp; Content Definition</h3>
+        <p>Define industries, end products, product messages and technical content. Agree on the experience scope and prioritize modules.</p>
+      </div>
+      <div class="phase-card fade-in fade-in-delay-2">
+        <div class="phase-num">02</div>
+        <h3>3D Asset Development</h3>
+        <p>Create or optimize 3D models, transparent views, exploded views and adhesive highlight zones for all selected end products.</p>
+      </div>
+      <div class="phase-card fade-in fade-in-delay-3">
+        <div class="phase-num">03</div>
+        <h3>Touchscreen Prototype</h3>
+        <p>Build the core interactive showroom. Validate UX, test interactions and refine the interface with tesa stakeholder feedback.</p>
+      </div>
+      <div class="phase-card fade-in fade-in-delay-1">
+        <div class="phase-num">04</div>
+        <h3>AR &amp; Holographic Extensions</h3>
+        <p>Adapt the same 3D assets to AR formats, holographic box content and LED fan animations. Reuse maximizes efficiency.</p>
+      </div>
+      <div class="phase-card fade-in fade-in-delay-2">
+        <div class="phase-num">05</div>
+        <h3>AI Assistant &amp; Knowledge Base</h3>
+        <p>Prepare product data, FAQs, use cases and AI response logic. Train and test the assistant for accurate, brand-safe responses.</p>
+      </div>
+      <div class="phase-card fade-in fade-in-delay-3">
+        <div class="phase-num">06</div>
+        <h3>Exhibition Deployment</h3>
+        <p>Install, test and operate the full experience on the stand. Provide on-site support, analytics dashboards and post-show reporting.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUMMARY CTA -->
+  <section id="summary">
+    <div class="summary-inner">
+      <p class="section-label fade-in">Strategic Summary</p>
+      <h2 class="fade-in fade-in-delay-1">A digital storytelling platform — not just a stand.</h2>
+      <p class="fade-in fade-in-delay-2">This proposal makes tesa's invisible industrial adhesive technologies visible, interactive and memorable. Visitors understand exactly where tesa products are used, why they matter, and how they create value in real manufacturing environments. The stand becomes a source of business insight, qualified conversations — and lasting impressions.</p>
+      <a class="cta-btn fade-in fade-in-delay-3" href="mailto:szbudahazy@arworks.com">Get in Touch with ARworks</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>
+      <div class="footer-line"></div>
+      <p class="footer-logo">ARworks <span>×</span> tesa</p>
+    </div>
+    <p>A proposal by <a href="https://arworks.hu" target="_blank" rel="noopener">arworks.hu</a> &nbsp;|&nbsp; tesa Industrial Adhesives — Digital Exhibition Experiences</p>
+    <p style="color:rgba(255,255,255,0.25); font-size:0.75rem;">© 2025 ARworks Kft. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Intersection Observer for fade-in
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Mobile nav toggle
+    const toggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+    toggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+    // Close nav on link click
+    navLinks.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    // Sticky nav background on scroll
+    const nav = document.querySelector('nav');
+    window.addEventListener('scroll', () => {
+      nav.style.background = window.scrollY > 50
+        ? 'rgba(26,26,26,0.99)'
+        : 'rgba(26,26,26,0.97)';
+    });
+  </script>
+</body>
+</html>
